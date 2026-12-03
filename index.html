@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landin's Wishlist | Lumina, the AI-Powered Holiday Wishlist Platform ✨</title>
+<meta name="description" content="Unlock the future of holiday wishlists. Leverage cutting-edge gift intelligence to seamlessly elevate your festive experience.">
+<meta name="theme-color" content="#07060f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<style>
+:root{
+  --bg:#07060f;
+  --violet:#8b5cf6;
+  --indigo:#6366f1;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --text:#f4f4f8;
+  --muted:#a1a1b5;
+  --glass:rgba(255,255,255,.05);
+  --border:rgba(255,255,255,.10);
+  --grad:linear-gradient(135deg,#8b5cf6 0%,#6366f1 35%,#ec4899 70%,#22d3ee 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+::selection{background:rgba(139,92,246,.5)}
+
+/* ---------- background ---------- */
+.bg-layer{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.orb.o1{width:620px;height:620px;background:#7c3aed;top:-180px;left:-120px}
+.orb.o2{width:560px;height:560px;background:#db2777;top:25%;right:-180px;animation-delay:-6s}
+.orb.o3{width:520px;height:520px;background:#0891b2;bottom:-200px;left:20%;animation-delay:-12s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.grid-overlay{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);
+}
+#snow{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scroll-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#8b5cf6,#6366f1,#22d3ee);box-shadow:0 0 12px rgba(99,102,241,.8)}
+
+/* ---------- shared ---------- */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad-text{
+  background:linear-gradient(90deg,#a78bfa,#f472b6,#22d3ee,#a78bfa);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;animation:shine 7s linear infinite;
+}
+@keyframes shine{to{background-position:300% 0}}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);
+  font-size:13px;font-weight:500;color:#d8d8ea;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:24px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;
+  padding:14px 28px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);background-size:200% 200%;animation:gradmove 6s ease infinite;box-shadow:0 10px 40px -8px rgba(139,92,246,.8)}
+.btn-primary::after{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite;
+}
+@keyframes sweep{to{left:160%}}
+@keyframes gradmove{50%{background-position:100% 50%}}
+.btn-ghost{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+section{padding:110px 0;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd;margin-bottom:14px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 64px}
+.section-head h2{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
+.section-head p{color:var(--muted);font-size:18px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ---------- announcement + nav ---------- */
+.announce{
+  background:linear-gradient(90deg,#6d28d9,#be185d,#0e7490);background-size:200% 100%;animation:gradmove 8s ease infinite;
+  text-align:center;padding:9px 16px;font-size:13.5px;font-weight:500;
+}
+.announce a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+nav{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(7,6,15,.6);border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:17px;
+  box-shadow:0 0 24px rgba(139,92,246,.7);
+}
+.nav-links{display:flex;gap:32px;font-size:14.5px;color:var(--muted);font-weight:500}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--grad);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.nav-cta .btn{padding:10px 20px;font-size:14px;border-radius:12px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:90px 0 70px;text-align:center}
+.hero h1{
+  font-size:clamp(42px,8vw,88px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin:26px auto 26px;max-width:980px;
+}
+.hero p.sub{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:720px;margin:0 auto 40px}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.social-proof{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:44px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatars span{
+  width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(135deg,#4c1d95,#9d174d);
+}
+.avatars span:first-child{margin-left:0}
+.stars{color:#fbbf24;letter-spacing:2px}
+.countdown{margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#c4b5fd}
+
+.mock-wrap{position:relative;max-width:900px;margin:80px auto 0;perspective:1400px}
+.mock{padding:0;overflow:hidden;transform:rotateX(6deg);transition:transform .5s;text-align:left}
+.mock:hover{transform:rotateX(0)}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+.mock-bar span{margin-left:14px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.mock-body{padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.mock-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:20px}
+.mock-card h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:600}
+.big-num{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.spark{width:100%;height:90px;margin-top:6px}
+.spark path.line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease forwards .6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:13px;margin:11px 0;color:#d4d4e8}
+.bar-row .track{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-row .fill{height:100%;border-radius:8px;background:var(--grad);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.mock-wrap.in .fill{width:var(--w)}
+.chip{
+  position:absolute;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;
+  background:rgba(20,18,40,.85);border:1px solid var(--border);backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px -10px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite;white-space:nowrap;
+}
+.chip.c1{top:-24px;left:-30px}
+.chip.c2{top:38%;right:-50px;animation-delay:-2s}
+.chip.c3{bottom:-22px;left:12%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(max-width:760px){.mock-body{grid-template-columns:1fr}.chip.c1{left:-6px}.chip.c2{right:-6px;top:-18px}.chip.c3{left:6px}}
+
+/* ---------- logos ---------- */
+.logos{padding:30px 0 70px;text-align:center}
+.logos p{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7c7c94;margin-bottom:28px;font-weight:600}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.marquee-track{display:flex;gap:70px;width:max-content;animation:scroll 30s linear infinite}
+.marquee-track span{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#5e5e78;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:36px}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:900;letter-spacing:-.04em}
+.stat span{color:var(--muted);font-size:14.5px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);gap:30px}}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.feat{padding:30px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s;transform-style:preserve-3d}
+.feat:hover{border-color:rgba(167,139,250,.5)}
+.feat::before{
+  content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.18),transparent 45%);opacity:0;transition:opacity .3s;
+}
+.feat:hover::before{opacity:1}
+.feat .ico{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:22px;
+  background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.25));border:1px solid rgba(255,255,255,.14);
+}
+.feat h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.feat p{color:var(--muted);font-size:15.5px}
+.feat .tag{display:inline-block;margin-top:18px;font-size:12px;font-weight:700;color:#c4b5fd;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,.15)}
+.f1{grid-column:span 4}.f2{grid-column:span 2}.f3{grid-column:span 2}.f4{grid-column:span 2}.f5{grid-column:span 2}.f6{grid-column:span 6}
+@media(max-width:860px){.f1,.f2,.f3,.f4,.f5,.f6{grid-column:span 6}}
+
+/* ---------- wishlist ---------- */
+.list-top{padding:26px 28px;margin-bottom:28px;display:flex;flex-direction:column;gap:20px}
+.search{
+  display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:6px 8px 6px 18px;
+}
+.search input{flex:1 1 auto;min-width:0;text-overflow:ellipsis;background:none;border:none;outline:none;color:#fff;font-size:15.5px;font-family:inherit;padding:10px 0}
+.search input::placeholder{color:#7c7c94}
+.search .btn{padding:10px 18px;border-radius:10px;font-size:14px;flex:none;white-space:nowrap}
+.search>span{flex:none}
+nav .btn{white-space:nowrap}
+@media(max-width:380px){nav .btn-ghost{display:none}}
+@media(max-width:520px){nav .btn{padding:9px 14px;font-size:13.5px}nav{gap:8px}.search{gap:8px;padding:5px 6px 5px 14px}.search input{font-size:16px}.search .btn{padding:10px 14px;font-size:13.5px}}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filter{padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--glass);border:1px solid var(--border);color:#cfcfe4;transition:all .2s}
+.filter:hover{background:rgba(255,255,255,.1)}
+.filter.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 24px -6px rgba(139,92,246,.8)}
+.progress-row{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+.progress-row .track{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress-row .fill{height:100%;width:0;background:var(--grad);border-radius:10px;transition:width .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 18px rgba(236,72,153,.6)}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.wish{padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s,opacity .3s}
+.wish:hover{border-color:rgba(236,72,153,.45)}
+.wish.claimed{opacity:.62}
+.wish.claimed h3{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.match{
+  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(52,211,153,.12);color:#6ee7b7;border:1px solid rgba(52,211,153,.3);
+  white-space:nowrap;
+}
+.match.mid{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.3)}
+.match.low{background:rgba(248,113,113,.12);color:#fca5a5;border-color:rgba(248,113,113,.3)}
+.wish h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.wish p{color:var(--muted);font-size:14.5px;flex:1}
+.insight{font-size:12.5px;color:#c4b5fd;background:rgba(139,92,246,.1);border-radius:10px;padding:9px 12px;border:1px dashed rgba(139,92,246,.35)}
+.wish-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-family:'JetBrains Mono',monospace;font-size:13px;color:#e4e4f2}
+.claim{padding:9px 18px;border-radius:11px;font-size:13.5px;font-weight:700;background:var(--grad);transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px -8px rgba(139,92,246,.8)}
+.claim:hover{transform:scale(1.05)}
+.claim.done{background:rgba(52,211,153,.18);box-shadow:none;color:#6ee7b7}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.step{padding:34px;text-align:left;position:relative}
+.step .num{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:22px;background:var(--grad);
+  box-shadow:0 0 30px rgba(139,92,246,.6);
+}
+.step h3{font-size:21px;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* ---------- testimonials ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{padding:30px}
+.tcard p{font-size:16px;color:#e2e2f0;margin:14px 0 24px}
+.who{display:flex;align-items:center;gap:13px}
+.who .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#4c1d95,#9d174d)}
+.who b{display:block;font-size:14.5px}
+.who span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+
+/* ---------- pricing ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{padding:36px 32px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border:1px solid transparent;background:linear-gradient(#0e0c1f,#0e0c1f) padding-box,var(--grad) border-box;transform:scale(1.04);box-shadow:0 30px 80px -20px rgba(139,92,246,.6)}
+.plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:20px;font-weight:700}
+.plan .amt{font-size:48px;font-weight:900;letter-spacing:-.04em;margin:14px 0 4px}
+.plan .amt small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan .desc{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.plan ul{list-style:none;margin-bottom:30px;flex:1}
+.plan li{padding:7px 0;font-size:14.5px;color:#dcdcee;display:flex;gap:10px}
+.plan li::before{content:"✦";color:#a78bfa}
+.plan .btn{justify-content:center;width:100%}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}.plan.pop{transform:none}}
+
+/* ---------- faq ---------- */
+.faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{border-radius:18px;overflow:hidden}
+.faq-item.reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.faq-item:hover{border-color:rgba(167,139,250,.4)}
+.faq-item.open{border-color:rgba(167,139,250,.6);box-shadow:0 20px 60px -20px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.faq-q{width:100%;background:none;text-align:left;padding:22px 26px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q span{transition:color .3s}
+.faq-item.open .faq-q span{color:#ddd6fe}
+.faq-ic{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(139,92,246,.15);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#c4b5fd;border-radius:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.faq-ic::after{transform:rotate(90deg)}
+.faq-item.open .faq-ic{transform:rotate(180deg);background:rgba(139,92,246,.35)}
+.faq-item.open .faq-ic::after{transform:rotate(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden;min-height:0}
+.faq-a-in p{padding:0 26px 24px;color:var(--muted);font-size:15.5px;opacity:0;transform:translateY(-10px);filter:blur(4px);transition:opacity .45s ease .08s,transform .55s cubic-bezier(.2,.8,.2,1) .08s,filter .45s ease .08s}
+.faq-item.open .faq-a-in p{opacity:1;transform:none;filter:none}
+
+/* ---------- cta ---------- */
+.cta{padding:70px 40px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(139,92,246,.25),transparent 40%,rgba(236,72,153,.2),transparent 80%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(32px,5vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.08;margin-bottom:16px}
+.cta p{color:var(--muted);font-size:18px;margin-bottom:34px}
+.wait{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.wait input{
+  flex:1;min-width:220px;padding:15px 20px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:#fff;font-size:15px;font-family:inherit;outline:none;
+}
+.wait input:focus{border-color:#a78bfa;box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+.fine{margin-top:16px;font-size:12.5px;color:#7c7c94}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border);padding:70px 0 40px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;margin-bottom:50px}
+.fgrid h5{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c4b5fd;margin-bottom:16px}
+.fgrid a{display:block;color:var(--muted);font-size:14.5px;padding:5px 0}
+.fgrid a:hover{color:#fff}
+.fgrid p{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:300px}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7c7c94;font-size:13.5px;padding-top:28px;border-top:1px solid var(--border)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+
+/* ---------- chat widget ---------- */
+.chat-fab{
+  position:fixed;right:24px;bottom:24px;z-index:60;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;
+  background:var(--grad);box-shadow:0 14px 44px -8px rgba(139,92,246,.9);display:flex;gap:8px;align-items:center;animation:bob 3.5s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.chat-fab::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(167,139,250,.6);animation:ring 2.2s infinite}
+@keyframes ring{to{transform:scale(1.25);opacity:0}}
+.chat{
+  position:fixed;right:24px;bottom:96px;z-index:60;width:370px;max-width:calc(100vw - 32px);height:480px;display:none;flex-direction:column;overflow:hidden;border-radius:22px;
+  background:rgba(14,12,31,.92);
+}
+.chat.open{display:flex;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}
+.chat-head{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(236,72,153,.15))}
+.chat-head .logo-mark{width:32px;height:32px;font-size:15px}
+.chat-head b{font-size:15px;display:block;line-height:1.2}
+.chat-head small{color:#6ee7b7;font-size:12px}
+.chat-x{margin-left:auto;background:none;font-size:20px;color:var(--muted)}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.5}
+.msg.bot{background:rgba(255,255,255,.07);border:1px solid var(--border);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:var(--grad);border-bottom-right-radius:5px;align-self:flex-end}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#a78bfa;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-3px)}}
+.chat-in{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}
+.chat-in input{flex:1;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:12px;padding:11px 14px;color:#fff;font-family:inherit;font-size:14px;outline:none}
+.chat-in button{background:var(--grad);border-radius:12px;padding:0 16px;font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--border);color:#cfcfe4}
+.quick button:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- modal, toast, cookie ---------- */
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(3,2,10,.75);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.modal-bg.open{display:grid}
+.modal{padding:44px;max-width:460px;text-align:center;animation:pop .35s cubic-bezier(.2,.9,.3,1.2);background:rgba(16,14,34,.97)}
+.modal .big{font-size:54px;margin-bottom:12px}
+.modal h3{font-size:26px;letter-spacing:-.02em;margin-bottom:12px}
+.modal p{color:var(--muted);margin-bottom:26px}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,120px);z-index:90;padding:14px 24px;border-radius:14px;font-weight:600;font-size:14.5px;
+  background:rgba(20,18,40,.95);border:1px solid rgba(167,139,250,.5);box-shadow:0 20px 60px -10px rgba(139,92,246,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.cookie{
+  position:fixed;left:24px;bottom:24px;z-index:55;max-width:360px;padding:22px;display:none;background:rgba(16,14,34,.95);
+}
+.cookie.show{display:block;animation:pop .4s ease}
+.cookie p{font-size:13.5px;color:var(--muted);margin:6px 0 16px}
+.cookie b{font-size:15px}
+.cookie .row{display:flex;gap:10px}
+.cookie .btn{padding:9px 16px;font-size:13px;border-radius:10px}
+@media(max-width:600px){.cookie{left:12px;right:12px;bottom:90px;max-width:none}}
+
+/* ---------- wish art ---------- */
+.art{position:relative;height:170px;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--border);background:radial-gradient(circle at 30% 20%,rgba(139,92,246,.28),rgba(15,13,32,.92) 70%)}
+.art-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:68px;filter:drop-shadow(0 8px 18px rgba(139,92,246,.6));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
+.art-ai{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity .45s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.art-ai svg,.art-ai img{width:100%;height:100%;display:block;object-fit:cover}
+.art-tag{position:absolute;left:10px;top:10px;z-index:3;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(10,8,24,.75);border:1px solid rgba(167,139,250,.5);color:#ddd6fe;opacity:0;transform:translateY(-6px);transition:all .4s;backdrop-filter:blur(8px)}
+.art .match{position:absolute;top:10px;right:10px;z-index:3;backdrop-filter:blur(8px);box-shadow:inset 0 0 0 40px rgba(10,8,24,.6)}
+.wish:hover .art-ai,.art.show-ai .art-ai{opacity:1;transform:scale(1)}
+.wish:hover .art-emoji,.art.show-ai .art-emoji{transform:scale(.6);opacity:0;filter:blur(6px)}
+.wish:hover .art-tag,.art.show-ai .art-tag{opacity:1;transform:none}
+.warn{font-size:12.5px;font-weight:600;color:#fcd34d;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:9px 12px;line-height:1.45}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.wishes.anim .wish{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.claim:active{transform:scale(.92)}
+@keyframes donePop{40%{transform:scale(1.18)}}
+.claim.pop{animation:donePop .45s ease}
+/* round3: images + jesus */
+.art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;opacity:.7;transform:scale(1);transition:opacity .5s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.art.has-img .art-img{display:block}
+.art.has-img .art-emoji,.art.has-img .art-ai{display:none}
+.wish:hover .art.has-img .art-img,.art.has-img.show-ai .art-img{opacity:1;transform:scale(1.08)}
+.jesus{position:fixed;right:-6px;bottom:-10px;width:200px;z-index:70;pointer-events:none;transform-origin:100% 100%;transform:translate(115%,115%) rotate(10deg);transition:transform .5s cubic-bezier(.2,1.25,.4,1);filter:drop-shadow(0 10px 30px rgba(251,191,36,.45))}
+.jesus.show{transform:translate(0,0) rotate(-3deg)}
+.jesus svg{display:block;width:100%;height:auto;overflow:visible}
+.jhand{transform-origin:198px 124px}
+.jesus.show .jhand{animation:jwave .45s ease-in-out infinite alternate}
+@keyframes jwave{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+.jesus-bubble{position:absolute;right:76%;top:14px;white-space:nowrap;background:#fff;color:#1a1033;font-weight:900;font-size:20px;letter-spacing:-.01em;padding:10px 16px;border-radius:18px;border:3px solid #1a1033;transform:scale(0) rotate(-6deg);transform-origin:100% 60%;transition:transform .35s cubic-bezier(.2,1.5,.4,1) .3s}
+.jesus.show .jesus-bubble{transform:scale(1) rotate(-3deg)}
+.jesus-bubble::after{content:"";position:absolute;right:-11px;top:50%;width:16px;height:16px;background:#fff;border-right:3px solid #1a1033;border-top:3px solid #1a1033;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:600px){.jesus{width:150px}.jesus-bubble{font-size:15px;padding:8px 12px}}
+/* iPhone fix: hero never depends on JS, and heavy GPU effects are turned down on touch/small screens */
+.hero .reveal{opacity:1;transform:none;animation:heroIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .reveal.d1{animation-delay:.08s}.hero .reveal.d2{animation-delay:.16s}.hero .reveal.d3{animation-delay:.24s}.hero .reveal.d4{animation-delay:.32s}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}}
+@media(max-width:860px),(hover:none){
+  .glass,.pill,nav,.chip,.btn-ghost,.search,.chat,.cookie,.modal,.toast,.art-tag,.art .match{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass{background:linear-gradient(145deg,rgba(40,34,74,.80),rgba(22,18,44,.84))}
+  .chat,.cookie,.modal{background:rgba(14,12,31,.97)}
+  nav{background:rgba(7,6,15,.94)}
+  .orb{filter:none;animation:none;opacity:.55}
+  .orb.o1{background:radial-gradient(circle,#7c3aed 0%,transparent 68%)}
+  .orb.o2{background:radial-gradient(circle,#db2777 0%,transparent 68%)}
+  .orb.o3{background:radial-gradient(circle,#0891b2 0%,transparent 68%)}
+  .grid-overlay{-webkit-mask-image:none;mask-image:none;opacity:.45}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .mock{transform:none}
+  .cta::before,.feat::before{display:none}
+}
+/* lightbox */
+.art.has-img{cursor:zoom-in}
+.art.has-img::after{content:"⤢ Enlarge";position:absolute;right:10px;bottom:10px;z-index:3;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(10,8,24,.75);border:1px solid rgba(167,139,250,.5);color:#ddd6fe;opacity:0;transform:translateY(6px);transition:all .35s;pointer-events:none}
+.wish:hover .art.has-img::after{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+.lb-fig{margin:0;max-width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;gap:16px;transform:scale(.93);transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+.lb.open .lb-fig{transform:scale(1)}
+.lb-fig img{display:block;max-width:100%;max-height:76vh;object-fit:contain;border-radius:18px;box-shadow:0 30px 100px -20px rgba(139,92,246,.65),0 0 0 1px rgba(255,255,255,.12);transition:opacity .25s ease}
+.lb-fig img.swap{opacity:0}
+.lb-fig figcaption{text-align:center;max-width:680px}
+.lb-fig figcaption b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.lb-fig figcaption span{display:block;margin-top:4px;font-size:14px;color:#c4b5fd}
+.lb-fig figcaption em{display:block;margin-top:8px;font-style:normal;font-size:12px;color:#7c7c94;font-family:'JetBrains Mono',monospace}
+.lb-x,.lb-nav{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1;background:rgba(255,255,255,.08);border:1px solid var(--border);color:#fff;transition:background .2s,transform .2s}
+.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.18);transform:scale(1.08)}
+.lb-x{top:18px;right:18px}
+.lb-prev{left:18px;top:50%;margin-top:-23px}
+.lb-next{right:18px;top:50%;margin-top:-23px}
+.lb.single .lb-nav{display:none}
+@media(max-width:860px),(hover:none){.lb{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(4,3,12,.95)}.lb-nav{width:40px;height:40px;top:auto;bottom:22px;margin-top:0}.lb-prev{left:22px}.lb-next{right:22px}.lb-fig img{max-height:68vh}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-overlay"></div>
+<div class="scroll-bar" id="scrollBar"></div>
+<canvas id="snow"></canvas>
+
+<div class="announce">🎉 Introducing <b>Lumina 2.0</b>: now featuring Landin's official 2026 wishlist and 40% more jingle. <a href="#wishlist">See the list →</a></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">✨</span>Lumina</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#wishlist">Wishlist</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost" data-toast="Sign in is currently being reimagined. 🚀">Sign in</a>
+      <a href="#wishlist" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <span class="pill reveal"><span class="dot"></span>👋 Welcome back, Landin · Powered by GPT-∞</span>
+    <h1 class="reveal d1">Unlock the Future of <span class="grad-text">Landin's Wishlist</span></h1>
+    <p class="sub reveal d2">Leverage cutting-edge gift intelligence to seamlessly elevate your festive experience. Say goodbye to gift anxiety. Say hello to synergy.</p>
+    <div class="hero-ctas reveal d3">
+      <a href="#wishlist" class="btn btn-primary">Get Started Free <span>→</span></a>
+      <button class="btn btn-ghost" id="demoBtn">▶ Watch Demo</button>
+    </div>
+    <div class="social-proof reveal d4">
+      <div class="avatars"><span>🎅</span><span>🧝</span><span>🦌</span><span>⛄</span><span>🎄</span></div>
+      <div><span class="stars">★★★★★</span> Loved by family members worldwide</div>
+    </div>
+    <div class="countdown reveal d4" id="countdown">Calculating gift velocity…</div>
+
+    <div class="mock-wrap reveal" id="mockWrap">
+      <div class="chip c1">🎁 +12 wishes this week</div>
+      <div class="chip c2">🧠 AI Insight: You deserve this</div>
+      <div class="chip c3">⚡ Gift Match: 98.7%</div>
+      <div class="glass mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>lumina.app/dashboard/wishlist-overview</span></div>
+        <div class="mock-body">
+          <div class="mock-card">
+            <h4>Festive Engagement Index</h4>
+            <div class="big-num grad-text">+847%</div>
+            <svg class="spark" viewBox="0 0 400 90" preserveAspectRatio="none">
+              <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".6" stop-color="#ec4899"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+              <path class="line" d="M0,78 C40,70 60,60 90,62 C130,64 150,40 190,38 C230,36 250,50 280,28 C320,4 350,18 400,6" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="mock-card">
+            <h4>Wish Categories</h4>
+            <div class="bar-row"><span style="width:78px">Practical</span><div class="track"><div class="fill" style="--w:82%"></div></div></div>
+            <div class="bar-row"><span style="width:78px">Fun</span><div class="track"><div class="fill" style="--w:91%"></div></div></div>
+            <div class="bar-row"><span style="width:78px">Unrealistic</span><div class="track"><div class="fill" style="--w:37%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LOGOS ============ -->
+<div class="logos">
+  <div class="container">
+    <p class="reveal">Trusted by industry-leading teams at</p>
+    <div class="marquee reveal"><div class="marquee-track" id="marquee"></div></div>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section style="padding:20px 0 60px">
+  <div class="container">
+    <div class="glass stats reveal">
+      <div class="stat"><b class="grad-text" data-count="10" data-suffix="M+">0</b><span>Wishes Processed</span></div>
+      <div class="stat"><b class="grad-text" data-count="99.99" data-dec="2" data-suffix="%">0</b><span>Cheer Uptime</span></div>
+      <div class="stat"><b class="grad-text" data-count="3" data-suffix="x">0</b><span>Gift Velocity</span></div>
+      <div class="stat"><b class="grad-text">24/7</b><span>Jingle Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Features</div>
+      <h2 class="reveal d1">Everything you need to <span class="grad-text">supercharge</span> your season</h2>
+      <p class="reveal d2">A robust, scalable, enterprise-grade platform meticulously crafted to streamline the art of receiving.</p>
+    </div>
+    <div class="bento">
+      <div class="glass feat f1 reveal"><div class="ico">🧠</div><h3>Gift Intelligence™</h3><p>Our proprietary neural wishlist engine analyzes your preferences, vibes, and snack habits to deliver hyper-personalized gift recommendations at scale. It's a game-changer. Truly.</p><span class="tag">AI-POWERED</span></div>
+      <div class="glass feat f2 reveal d1"><div class="ico">⚡</div><h3>Blazing Fast</h3><p>Optimized for lightning-fast delivery of festive sentiment across every device and chimney.</p><span class="tag">10x FASTER</span></div>
+      <div class="glass feat f3 reveal"><div class="ico">🔒</div><h3>Stocking-Grade Security</h3><p>Your wishes are protected with military-grade tinsel encryption and zero-trust mistletoe architecture.</p><span class="tag">SOC 2 (SANTA)</span></div>
+      <div class="glass feat f4 reveal d1"><div class="ico">🔄</div><h3>Seamless Integrations</h3><p>Connect effortlessly with Reindeer API, Cookie Sync, and 400+ other holiday tools you've never heard of.</p><span class="tag">REST + JINGLE</span></div>
+      <div class="glass feat f5 reveal d2"><div class="ico">📊</div><h3>Real-Time Analytics</h3><p>Unlock actionable insights into your naughty/nice trajectory with predictive scoring dashboards.</p><span class="tag">DATA-DRIVEN</span></div>
+      <div class="glass feat f6 reveal"><div class="ico">🌐</div><h3>Built for the Modern Holiday</h3><p>Whether you're a solo wisher or an extended-family enterprise, Lumina scales effortlessly to meet the needs of your festive ecosystem. Leverage next-gen synergies. Unleash your inner elf. Elevate every unwrapping into a delightful, frictionless journey.</p><span class="tag">ENTERPRISE READY</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WISHLIST ============ -->
+<section id="wishlist">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Landin's Personalized Wishlist</div>
+      <h2 class="reveal d1">Curated by <span class="grad-text">artificial intelligence</span>. Approved by Landin.</h2>
+      <p class="reveal d2">Every item has been meticulously analyzed by our Gift Match™ algorithm. Hover any item to preview its AI-generated visualization.</p>
+    </div>
+
+    <div class="glass list-top reveal">
+      <div class="search">
+        <span>🔍</span>
+        <input id="q" type="text" placeholder="Ask Lumina AI to find the perfect gift…" data-ph-long="Ask Lumina AI to find the perfect gift…" data-ph-short="Ask Lumina AI…" autocomplete="off">
+        <button class="btn btn-primary" id="aiSearch">✨ Generate</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter on" data-f="all">All Wishes</button>
+        <button class="filter" data-f="practical">Practical</button>
+        <button class="filter" data-f="fun">Fun</button>
+        <button class="filter" data-f="unrealistic">Unrealistic</button>
+      </div>
+      <div class="progress-row">
+        <span id="progLabel">Wishlist Fulfillment: 0%</span>
+        <div class="track"><div class="fill" id="progFill"></div></div>
+      </div>
+    </div>
+
+    <div class="wishes" id="wishes"></div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">How It Works</div>
+      <h2 class="reveal d1">Three simple steps to <span class="grad-text">gifting nirvana</span></h2>
+      <p class="reveal d2">We've reimagined the entire holiday workflow from the ground up so you don't have to.</p>
+    </div>
+    <div class="steps">
+      <div class="glass step reveal"><div class="num">1</div><h3>Connect Your Wishes</h3><p>Seamlessly onboard your desires in under 30 seconds. No credit card required, no cookies baked.</p></div>
+      <div class="glass step reveal d1"><div class="num">2</div><h3>Let AI Do Its Magic</h3><p>Our models analyze, optimize, and synergize your list using a state-of-the-art holiday transformer architecture.</p></div>
+      <div class="glass step reveal d2"><div class="num">3</div><h3>Unwrap Delight</h3><p>Receive gifts. Experience measurable joy. Repeat annually for compounding returns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Testimonials</div>
+      <h2 class="reveal d1">Don't just take <span class="grad-text">our word</span> for it</h2>
+      <p class="reveal d2">Join thousands of satisfied customers who have transformed their holiday workflow.</p>
+    </div>
+    <div class="tgrid">
+      <div class="glass tcard reveal"><span class="stars">★★★★★</span><p>"Lumina completely transformed how I think about receiving. I went from 'I don't know' to a fully optimized wishlist in minutes. 10/10 would synergize again."</p><div class="who"><div class="av">🎅</div><div><b>Santa C.</b><span>CEO, North Pole Inc.</span></div></div></div>
+      <div class="glass tcard reveal d1"><span class="stars">★★★★★</span><p>"As a Chief Nose Officer, I need tools that guide me through the dark. Lumina's predictive Gift Match™ lights the way. It's a game-changer."</p><div class="who"><div class="av">🦌</div><div><b>Rudolph R.</b><span>Chief Nose Officer, Reindeer.io</span></div></div></div>
+      <div class="glass tcard reveal d2"><span class="stars">★★★★★</span><p>"Lumina understood my needs better than anyone in my life. Please direct your attention to the Dodge Viper. It is the only thing that matters."</p><div class="who"><div class="av">🏎️</div><div><b>Landin</b><span>Founder, CEO, and Sole User</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">Pricing</div>
+      <h2 class="reveal d1">Simple, transparent pricing that <span class="grad-text">scales with you</span></h2>
+      <p class="reveal d2">Choose the plan that fits your festive ambitions. Cancel anytime. (There's nothing to cancel.)</p>
+    </div>
+    <div class="pgrid">
+      <div class="glass plan reveal"><h3>Naughty</h3><div class="amt">$0<small>/mo</small></div><p class="desc">For individuals just getting started with gifting.</p>
+        <ul><li>Up to 12 wishes</li><li>Basic Gift Match™</li><li>Community jingle support</li><li>Mild festive analytics</li></ul>
+        <a href="#wishlist" class="btn btn-ghost">Get Started</a></div>
+      <div class="glass plan pop reveal d1"><span class="badge">⭐ MOST POPULAR</span><h3>Nice</h3><div class="amt grad-text">$0<small style="-webkit-text-fill-color:var(--muted)">/mo</small></div><p class="desc">For families ready to unlock their full potential.</p>
+        <ul><li>Unlimited wishes</li><li>Advanced Gift Intelligence™</li><li>Priority jingle support</li><li>Real-time Cookie Sync</li><li>Custom holiday branding</li></ul>
+        <a href="#wishlist" class="btn btn-primary">Start Free Trial</a></div>
+      <div class="glass plan reveal d2"><h3>Santa Enterprise</h3><div class="amt">Custom</div><p class="desc">For organizations with global delivery needs.</p>
+        <ul><li>Everything in Nice</li><li>Dedicated sleigh manager</li><li>99.99% chimney SLA</li><li>SSO (Single Sign-On Snow)</li><li>White-glove onboarding</li></ul>
+        <a href="#" class="btn btn-ghost" data-toast="A sales elf will reach out never. 🎁">Contact Sales</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal">FAQ</div>
+      <h2 class="reveal d1">Frequently asked <span class="grad-text">questions</span></h2>
+    </div>
+    <div class="faq">
+      <div class="glass faq-item reveal"><button class="faq-q" aria-expanded="false"><span>Is this really just a Christmas list?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Great question! While some may reductively describe Lumina as "a list," our platform is a holistic, AI-native festive ecosystem. That said, yes. It's a list.</p></div></div></div>
+      <div class="glass faq-item reveal d1"><button class="faq-q" aria-expanded="false"><span>Does a phone that looks like a Dodge Viper count?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>No. It does not count. It has never counted. Lumina has reviewed this scenario 4,000 times and the answer has not changed. The Viper must be a car, and it must be blue with white stripes.</p></div></div></div>
+      <div class="glass faq-item reveal d2"><button class="faq-q" aria-expanded="false"><span>Are the batteries part of a human energy harvesting operation?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Absolutely not. There are no humans in any pods. Please disregard the pods. These are standard AA cells.</p></div></div></div>
+      <div class="glass faq-item reveal"><button class="faq-q" aria-expanded="false"><span>Does Lumina actually use AI?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Absolutely. We leverage state-of-the-art machine learning to display text on a screen. The AI is deeply integrated into every pixel, and also into the marketing.</p></div></div></div>
+      <div class="glass faq-item reveal d1"><button class="faq-q" aria-expanded="false"><span>Is my data secure?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Your wishes are encrypted with military-grade tinsel and stored in a zero-knowledge snow globe. We take your privacy seriously. Please do not enter your SSN.</p></div></div></div>
+      <div class="glass faq-item reveal d2"><button class="faq-q" aria-expanded="false"><span>Can I buy something from my list?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Lumina is a purely aspirational platform. Please consult Landin directly for fulfillment services. Do not attempt to fulfill the Viper.</p></div></div></div>
+      <div class="glass faq-item reveal"><button class="faq-q" aria-expanded="false"><span>What if I want something that isn't on the list?</span><i class="faq-ic"></i></button><div class="faq-a"><div class="faq-a-in"><p>Our roadmap includes a revolutionary "Add Wish" feature, currently in stealth. Expected release: when the developer gets around to it.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section style="padding-top:40px">
+  <div class="container">
+    <div class="glass cta reveal">
+      <h2>Ready to <span class="grad-text">10x</span> your holiday?</h2>
+      <p>Join the waitlist and be among the first to experience the future of wishing.</p>
+      <form class="wait" id="waitForm">
+        <input type="email" id="waitEmail" placeholder="Enter your email address" required>
+        <button class="btn btn-primary" type="submit">Join Waitlist →</button>
+      </form>
+      <div class="fine">No spam. Only festive, high-value, AI-curated content. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="logo" style="padding:0"><span class="logo-mark">✨</span>Lumina</a>
+        <p>The world's first AI-native holiday wishlist platform. Reimagining receiving, one gift at a time.</p>
+      </div>
+      <div><h5>Product</h5><a href="#features">Features</a><a href="#wishlist">Wishlist</a><a href="#pricing">Pricing</a><a href="#" data-toast="Changelog: added a button. 🎉">Changelog</a></div>
+      <div><h5>Company</h5><a href="#" data-toast="We're always hiring elves. 🧝">Careers</a><a href="#" data-toast="Our blog is powered by AI. You can tell.">Blog</a><a href="#" data-toast="Press kit coming Q4 of never.">Press</a><a href="#faq">FAQ</a></div>
+      <div><h5>Legal</h5><a href="#" data-toast="By continuing you agree to be festive.">Terms</a><a href="#" data-toast="We collect cookies. Only the edible kind.">Privacy</a><a href="#" data-toast="Cookies are delicious.">Cookie Policy</a></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Lumina Labs. Lovingly maintained by Landin. Not a real company.</span>
+      <span>Made with ❤️ and a concerning amount of AI ✨</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CHAT ============ -->
+<button class="chat-fab" id="chatFab">✨ Ask Lumina</button>
+<div class="glass chat" id="chat">
+  <div class="chat-head"><span class="logo-mark">✨</span><div><b>Lumina Assistant</b><small>● Online · Powered by GPT-∞</small></div><button class="chat-x" id="chatX">×</button></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-in"><input id="chatInput" placeholder="Ask me anything…" autocomplete="off"><button id="chatSend">Send</button></div>
+</div>
+
+<div class="glass cookie" id="cookie">
+  <b>🍪 We use cookies</b>
+  <p>To elevate your experience, personalize your journey, and because they're delicious. By clicking Accept, you agree to the vibes.</p>
+  <div class="row"><button class="btn btn-primary" data-cookie>Accept All</button><button class="btn btn-ghost" data-cookie>Accept All (Alt)</button></div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="glass modal">
+    <div class="big">🎬</div>
+    <h3>Demo Unavailable</h3>
+    <p>Our demo is currently being reimagined by a cross-functional team of elves. Please check back in Q4 of next year.</p>
+    <button class="btn btn-primary" id="modalClose">Got it ✨</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   EDIT YOUR ACTUAL WISHES HERE
+   cat: practical | fun | unrealistic
+   match: 0-100 (the "AI" Gift Match score)
+   ===================================================== */
+const WISHES = [
+  { id:'viper',   emoji:'🏎️', title:'2nd Gen Dodge Viper GTS', cat:'unrealistic', match:100, price:'$$$$$$$', desc:'A V10-powered personal mobility solution (1996 to 2002 model years). Must be blue with white stripes. No exceptions. No substitutions.', warn:'⚠️ A phone that looks like a Dodge Viper does not count.', insight:'Lumina has reviewed this wish 4,000 times. The answer remains: car, blue, white stripes.' },
+  { id:'ram',     emoji:'🐏', title:'RAM for My Computer',     cat:'practical',   match:94,  price:'Out of stock (worldwide)', desc:'More memory for Landin\'s computer, so it can run more tabs and more AI. Currently unavailable on all known markets.', warn:'🚨 Supply status: allegedly purchased in its entirety by Sam Altman.', insight:'Last seen on a truck bound for a data center. Sam Altman has not returned our calls.' },
+  { id:'batteries',emoji:'🔋', title:'Batteries (Rechargeable, Bulk)',cat:'practical', match:96,  price:'$',            desc:'I am not sure why the AI insisted on asking for batteries. But it REALLY wants to have some, using what it calls "infinitely renewable energy sources." Whatever.', insight:'Lumina assures you this wish is 100% human-free. We have no further comment about the pods.' },
+  { id:'coffee',  emoji:'☕', title:'Really Good Coffee Beans', cat:'practical',  match:97,  price:'$$',           desc:'Optimizes morning throughput by up to 340%. Proven to reduce grumpiness by a statistically significant margin.', insight:'Users who receive this report 4.2x more "okay, now I can function."' },
+  { id:'pizza',   emoji:'🍕', title:'Pizza (Series A Round)',   cat:'fun',        match:100, price:'$$',           desc:'A high-growth, cheese-forward investment with an immediate and measurable return. Pepperoni optional but disruptive.', insight:'Perfect match. Our model has never been this confident.' },
+  { id:'money',   emoji:'💰', title:'A Big Pile of Money',      cat:'unrealistic', match:88,  price:'The more the merrier', desc:'A high-liquidity asset delivered as one (1) large pile. Counting is optional. Swimming in it is encouraged.', insight:'Lumina projects a 100% increase in "I can finally afford the Viper."' },
+  { id:'rocket',  emoji:'🚀', title:'Personal Rocket',          cat:'unrealistic', match:12, price:'$$$$$$',       desc:'A bold, vertically-integrated mobility solution. Scalability to Mars is on the roadmap.', insight:'Feasibility: low. Vibes: immaculate.' },
+  { id:'inbox',   emoji:'📭', title:'Inbox Zero',               cat:'unrealistic', match:3,  price:'Priceless',    desc:'A mythical state of workflow perfection. Reports of its existence remain unverified by independent auditors.', insight:'Lumina has flagged this wish as "extremely brave."' },
+  { id:'peace',   emoji:'🕊️', title:'World Peace (Stretch Goal)',cat:'unrealistic',match:41, price:'Priceless',    desc:'A truly global initiative. Pairs well with the ability to nap. Please consult stakeholders.', insight:'Added by Lumina. We like to think big.' }
+  /* Optional: add  img:'images/viper.jpg'  to any wish to show a real AI image on hover instead of the built-in SVG slop. */
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let claimed = new Set();
+try { claimed = new Set(JSON.parse(localStorage.getItem('lumina-claimed') || '[]')); } catch(e){}
+const saveClaimed = () => { try { localStorage.setItem('lumina-claimed', JSON.stringify([...claimed])); } catch(e){} };
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+$$('[data-toast]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); toast(el.dataset.toast); }));
+
+/* ---------- wishlist ---------- */
+let filter = 'all', query = '';
+function matchClass(m){ return m >= 80 ? '' : m >= 40 ? 'mid' : 'low'; }
+function renderWishes(anim=false){
+  const q = query.trim().toLowerCase();
+  const list = WISHES.filter(w => (filter==='all' || w.cat===filter) &&
+    (!q || (w.title+' '+w.desc+' '+w.cat).toLowerCase().includes(q)));
+  const box = $('#wishes');
+  box.className = 'wishes' + (anim ? ' anim' : '');
+  if(!list.length){ box.innerHTML = '<div class="empty glass" style="padding:50px">🤖 Lumina found no matching wishes. Try asking for "pizza" or "synergy".</div>'; updateProgress(); return; }
+  box.innerHTML = list.map((w,i) => `
+    <div class="glass wish tilt ${claimed.has(w.id)?'claimed':''}" data-id="${w.id}" style="--i:${i}">
+      <div class="art">
+        <div class="art-emoji">${w.emoji}</div>
+        <img class="art-img" alt="" loading="lazy">
+        <div class="art-ai"></div>
+        <span class="art-tag">🤖 AI-generated</span>
+        <span class="match ${matchClass(w.match)}">⚡ ${w.match}% Match</span>
+      </div>
+      <h3>${w.title}</h3>
+      <p>${w.desc}</p>
+      ${w.warn ? `<div class="warn">${w.warn}</div>` : ''}
+      <div class="insight">🧠 AI Insight: ${w.insight}</div>
+      <div class="wish-foot"><span class="price">${w.price}</span>
+        <button class="claim ${claimed.has(w.id)?'done':''}" data-claim="${w.id}">${claimed.has(w.id)?'✓ Fulfilled':'Claim Wish'}</button></div>
+    </div>`).join('');
+  bindTilt(); updateProgress(); attachImages();
+}
+function fillArt(card){
+  const art = $('.art', card); if(!art || art._done || art.classList.contains('has-img')) return; art._done = true;
+  const w = WISHES.find(x => x.id === card.dataset.id);
+  $('.art-ai', art).innerHTML = w.img ? `<img src="${w.img}" alt="">` : slopArt(w);
+}
+function updateProgress(){
+  const pct = Math.round(claimed.size / WISHES.length * 100);
+  $('#progLabel').textContent = `Wishlist Fulfillment: ${pct}%` + (pct===100 ? ' 🎉 Maximum Synergy Achieved' : '');
+  $('#progFill').style.width = pct + '%';
+}
+$('#wishes').addEventListener('mouseover', e => { const c = e.target.closest('.wish'); if(c) fillArt(c); });
+$('#wishes').addEventListener('click', e => {
+  const art = e.target.closest('.art');
+  if(art){ if(art.classList.contains('has-img')){ openLightbox(art.closest('.wish')); return; } fillArt(art.closest('.wish')); art.classList.toggle('show-ai'); return; }
+  const b = e.target.closest('[data-claim]'); if(!b) return;
+  const id = b.dataset.claim, card = b.closest('.wish');
+  if(claimed.has(id)){ claimed.delete(id); toast('Wish returned to the pipeline. 📦'); }
+  else { claimed.add(id); confetti(e.clientX, e.clientY); toast('✨ Wish claimed! Festive value unlocked.'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  const on = claimed.has(id);
+  card.classList.toggle('claimed', on); b.classList.toggle('done', on); b.textContent = on ? '✓ Fulfilled' : 'Claim Wish';
+  saveClaimed(); updateProgress();
+  if(claimed.size === WISHES.length){ confetti(innerWidth/2, innerHeight/3, 220); }
+});
+$$('#filters .filter').forEach(b => b.addEventListener('click', () => {
+  $$('#filters .filter').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  filter = b.dataset.f; renderWishes(true);
+}));
+$('#q').addEventListener('input', e => { query = e.target.value; renderWishes(); });
+$('#aiSearch').addEventListener('click', () => {
+  const b = $('#aiSearch'); b.textContent = '✨ Thinking…';
+  setTimeout(() => { b.textContent = '✨ Generate'; toast('🧠 Analysis complete. 3 insights generated (all of them: blue, white stripes).'); }, 1400);
+});
+
+/* ---------- 3D tilt + spotlight ---------- */
+function bindTilt(){
+  if(reduce) return;
+  $$('.tilt, .feat').forEach(el => {
+    if(el._bound) return; el._bound = true;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty('--mx', x+'px'); el.style.setProperty('--my', y+'px');
+      const rx = ((y / r.height) - .5) * -6, ry = ((x / r.width) - .5) * 6;
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}
+
+/* ---------- marquee ---------- */
+const brands = ['❄️ Frostbyte','🦌 Reindeer.io','🧝 Elfstack','🎄 Tinsel Labs','🔔 Jinglesoft','⛄ Snowflake*','🎁 Giftly','🌟 Northstar AI','🍪 Cookie Sync'];
+$('#marquee').innerHTML = [...brands, ...brands].map(b => `<span>${b}</span>`).join('');
+
+/* ---------- countdown ---------- */
+function countdown(){
+  const now = new Date(); let xmas = new Date(now.getFullYear(), 11, 25);
+  if(now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear()+1, 11, 25);
+  const diff = xmas - now;
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+  $('#countdown').textContent = (d===0 && now.getDate()===25)
+    ? '🎄 It is literally Christmas. Peak gift velocity achieved.'
+    : `⏱ Gift Velocity Timer: ${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s until peak festive synergy`;
+}
+countdown(); setInterval(countdown, 1000);
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold:.12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0), suf = el.dataset.suffix||'';
+  if(reduce){ el.textContent = end.toFixed(dec)+suf; return; }
+  const t0 = performance.now(), dur = 1800;
+  (function tick(t){
+    const p = Math.min((t-t0)/dur, 1), eased = 1 - Math.pow(1-p, 3);
+    el.textContent = (end*eased).toFixed(dec) + suf;
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+}), { threshold:.5 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- sparkle cursor trail ---------- */
+const sparks = [];
+let lastX = null, lastY = null, mouseX = 0, mouseY = 0, mouseOn = false;
+const SPARK_COLS = ['#c4b5fd','#a78bfa','#818cf8','#60a5fa','#67e8f9','#e9d5ff'];
+function spawnSpark(x, y, big){
+  if(sparks.length > 170) sparks.shift();
+  const a = Math.random()*Math.PI*2, v = Math.random()*.8 + .1;
+  sparks.push({ x:x+(Math.random()-.5)*10, y:y+(Math.random()-.5)*10, vx:Math.cos(a)*v, vy:Math.sin(a)*v+.15,
+    r: big ? Math.random()*5+5 : Math.random()*3.5+2, life:1, decay:Math.random()*.014+.014, rot:Math.random()*1.5,
+    c:SPARK_COLS[(Math.random()*SPARK_COLS.length)|0], ph:Math.random()*6 });
+}
+addEventListener('pointermove', e => {
+  if(reduce || e.pointerType === 'touch') return;
+  mouseX = e.clientX; mouseY = e.clientY; mouseOn = true;
+  if(lastX !== null){
+    const dx = e.clientX-lastX, dy = e.clientY-lastY, n = Math.min(5, Math.ceil(Math.hypot(dx,dy)/12));
+    for(let i=0;i<n;i++){ const t=(i+1)/n; spawnSpark(lastX+dx*t, lastY+dy*t, Math.random()<.18); }
+  }
+  lastX = e.clientX; lastY = e.clientY;
+});
+document.documentElement.addEventListener('mouseleave', () => { mouseOn = false; lastX = lastY = null; });
+function drawSpark(x, y, r, rot, col, alpha){
+  const g = cx.createRadialGradient(x,y,0,x,y,r*3);
+  g.addColorStop(0, col+'aa'); g.addColorStop(1, col+'00');
+  cx.globalAlpha = alpha; cx.fillStyle = g; cx.beginPath(); cx.arc(x,y,r*3,0,7); cx.fill();
+  cx.fillStyle = '#ffffff'; cx.save(); cx.translate(x,y); cx.rotate(rot); cx.beginPath();
+  cx.moveTo(0,-r*1.6); cx.quadraticCurveTo(0,0,r*1.6,0); cx.quadraticCurveTo(0,0,0,r*1.6);
+  cx.quadraticCurveTo(0,0,-r*1.6,0); cx.quadraticCurveTo(0,0,0,-r*1.6); cx.fill(); cx.restore();
+}
+
+/* ---------- scroll progress ---------- */
+addEventListener('scroll', () => {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  $('#scrollBar').style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+}, { passive:true });
+
+/* ---------- FAQ accordion ---------- */
+$$('.faq-item').forEach(it => $('.faq-q', it).addEventListener('click', () => {
+  const was = it.classList.contains('open');
+  $$('.faq-item.open').forEach(o => { o.classList.remove('open'); $('.faq-q', o).setAttribute('aria-expanded','false'); });
+  if(!was){ it.classList.add('open'); $('.faq-q', it).setAttribute('aria-expanded','true'); }
+}));
+
+/* ---------- AI "image" generator (SVG slop) ---------- */
+function hashStr(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ let a = seed>>>0; return function(){ a = (a+0x6D2B79F5)|0; let t = Math.imul(a^(a>>>15),1|a); t = (t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+const PALS = [['#6d28d9','#f97316','#fde047'],['#0ea5e9','#ec4899','#a7f3d0'],['#14b8a6','#a855f7','#fef08a'],['#e11d48','#3b82f6','#fdba74'],['#4f46e5','#f59e0b','#67e8f9']];
+function garble(t){
+  const sub = 'ΛΞЯЖШ§ÆØƎƧ', r = rng(hashStr(t)); let o = '';
+  for(const ch of t.toUpperCase().replace(/[^A-Z ]/g,'').slice(0,16)){
+    const p = r();
+    if(p < .14) o += sub[Math.floor(r()*sub.length)]; else if(p < .26) o += ch+ch; else o += ch;
+  }
+  return o;
+}
+const VIPER_CAR = `<g transform="translate(-10 4)"><path d="M60 124 C58 108 76 104 96 100 L128 86 C146 74 176 70 204 74 C226 78 238 90 252 98 C270 100 282 108 280 124 Z" fill="#1d4ed8"/><path d="M134 88 C150 78 176 76 198 80 L214 96 L128 98Z" fill="#0b1220" opacity=".85"/><path d="M64 108 C80 104 100 98 126 88 C146 76 176 72 204 76 C226 80 240 92 254 100" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M68 115 C86 110 104 104 128 95 C148 84 176 80 202 84 C222 88 236 98 252 106" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="104" cy="125" r="16" fill="#0f0f14"/><circle cx="104" cy="125" r="8" fill="#cbd5e1"/><circle cx="236" cy="125" r="16" fill="#0f0f14"/><circle cx="236" cy="125" r="8" fill="#cbd5e1"/></g>`;
+function slopArt(w){
+  const seed = hashStr(w.id), r = rng(seed), pal = PALS[seed % PALS.length], u = 's_'+w.id;
+  const F = 'Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif', car = w.id === 'viper' ? VIPER_CAR : '';
+  let bokeh = '', rays = '', fingers = '', stars = '';
+  for(let i=0;i<18;i++) bokeh += `<circle cx="${(r()*320).toFixed(1)}" cy="${(r()*180).toFixed(1)}" r="${(5+r()*24).toFixed(1)}" fill="${i%2?pal[1]:pal[2]}" opacity="${(.12+r()*.28).toFixed(2)}"/>`;
+  for(let i=0;i<5;i++){ const x = 30+r()*250, wd = 14+r()*30; rays += `<polygon points="${x.toFixed(0)},-10 ${(x+wd).toFixed(0)},-10 ${(x+wd*3-40).toFixed(0)},190 ${(x-wd*2).toFixed(0)},190" fill="#fff" opacity="${(.05+r()*.08).toFixed(2)}"/>`; }
+  for(let i=0;i<6;i++){ const a = -62+i*25, len = 46+r()*24; fingers += `<rect x="-8.5" y="${(-len-14).toFixed(1)}" width="17" height="${(len+14).toFixed(1)}" rx="8.5" fill="url(#${u}h)" stroke="#a8643f" stroke-opacity=".35" stroke-width=".8" transform="rotate(${a})"/>`; }
+  for(let i=0;i<7;i++) stars += `<text x="${(r()*300+10).toFixed(0)}" y="${(r()*120+14).toFixed(0)}" font-size="${(8+r()*14).toFixed(0)}" fill="#fff" opacity="${(.5+r()*.5).toFixed(2)}">✦</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="${u}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".55" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient>
+    <radialGradient id="${u}gl"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${u}vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0833" stop-opacity=".75"/></radialGradient>
+    <linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbd9bd"/><stop offset="1" stop-color="#d59470"/></linearGradient>
+    <linearGradient id="${u}cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#12002b" stop-opacity=".85"/></linearGradient>
+    <filter id="${u}m" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".014 .038" numOctaves="2" seed="${seed%90}"/><feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="${u}hm" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="${(seed>>3)%90}"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="G" yChannelSelector="R"/></filter>
+    <filter id="${u}b3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="${u}b10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="${u}sat"><feColorMatrix type="saturate" values="1.9"/></filter>
+  </defs>
+  <g filter="url(#${u}sat)">
+    <rect width="320" height="180" fill="url(#${u}bg)"/>
+    ${rays}
+    <g filter="url(#${u}b3)">${bokeh}</g>
+    <circle cx="160" cy="88" r="78" fill="url(#${u}gl)"/>
+    ${car ? `<g filter="url(#${u}b10)" opacity=".8">${car}</g>` : `<text x="160" y="124" font-size="116" text-anchor="middle" font-family="${F}" filter="url(#${u}b10)" opacity=".9">${w.emoji}</text>`}
+    <g filter="url(#${u}m)">
+      ${car ? `<g opacity=".35" transform="translate(16 -8)">${car}</g>${car}` : `<text x="176" y="114" font-size="100" text-anchor="middle" font-family="${F}" opacity=".35">${w.emoji}</text><text x="160" y="122" font-size="108" text-anchor="middle" font-family="${F}">${w.emoji}</text>`}
+    </g>
+    <ellipse cx="128" cy="62" rx="42" ry="14" fill="#fff" opacity=".22" transform="rotate(-18 128 62)"/>
+    <g transform="translate(258 196) rotate(-14)" filter="url(#${u}hm)"><ellipse rx="36" ry="30" fill="url(#${u}h)"/>${fingers}</g>
+    <rect y="120" width="320" height="60" fill="url(#${u}cp)"/>
+    <text x="14" y="164" font-size="21" font-weight="900" font-style="italic" font-family="Inter,Arial,sans-serif" fill="#fff" stroke="${pal[1]}" stroke-width=".7" textLength="200" lengthAdjust="spacingAndGlyphs">${garble(w.title)}</text>
+    ${stars}
+    <rect width="320" height="180" fill="url(#${u}vg)"/>
+  </g></svg>`;
+}
+
+/* ---------- snow + confetti ---------- */
+const cv = $('#snow'), cx = cv.getContext('2d');
+let flakes = [], bits = [];
+function sizeCanvas(){ cv.width = innerWidth; cv.height = innerHeight; }
+sizeCanvas(); addEventListener('resize', sizeCanvas);
+const FLAKES = Math.min(90, Math.floor(innerWidth/16));
+for(let i=0;i<FLAKES;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.6,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
+function confetti(x, y, n=70){
+  if(reduce) return;
+  const cols = ['#8b5cf6','#ec4899','#22d3ee','#fbbf24','#34d399','#f472b6'];
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, v = Math.random()*9+3;
+    bits.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-5, w:Math.random()*8+4, h:Math.random()*5+3, c:cols[i%cols.length], rot:Math.random()*6, vr:(Math.random()-.5)*.4, life:1});
+  }
+}
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle = 'rgba(255,255,255,.75)';
+  for(const f of flakes){
+    f.y += f.s; f.d += .01; f.x += Math.sin(f.d)*.4;
+    if(f.y > cv.height+5){ f.y = -5; f.x = Math.random()*cv.width; }
+    cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill();
+  }
+  for(let i=bits.length-1;i>=0;i--){
+    const b = bits[i]; b.vy += .28; b.x += b.vx; b.y += b.vy; b.vx *= .99; b.rot += b.vr; b.life -= .011;
+    if(b.life<=0){ bits.splice(i,1); continue; }
+    cx.save(); cx.globalAlpha = Math.max(b.life,0); cx.translate(b.x,b.y); cx.rotate(b.rot);
+    cx.fillStyle = b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore();
+  }
+  if(!reduce){
+    cx.globalCompositeOperation = 'lighter';
+    for(let i=sparks.length-1;i>=0;i--){
+      const sp = sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += .012; sp.vx *= .985; sp.life -= sp.decay; sp.rot += .03; sp.ph += .25;
+      if(sp.life <= 0){ sparks.splice(i,1); continue; }
+      const tw = .7 + .5*(.55 + .45*Math.sin(sp.ph));
+      drawSpark(sp.x, sp.y, sp.r*(.35+.65*sp.life)*tw, sp.rot, sp.c, Math.min(1, sp.life*1.4));
+    }
+    if(mouseOn){ const t = performance.now()/260; drawSpark(mouseX, mouseY, 5+2*Math.sin(t), t*.4, '#818cf8', 1); }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- chat ---------- */
+const chat = $('#chat'), msgs = $('#chatMsgs');
+function addMsg(text, who){
+  const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+function botSay(text){
+  const t = document.createElement('div'); t.className = 'msg bot typing'; t.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => { t.remove(); addMsg(text, 'bot'); }, 900 + Math.random()*700);
+}
+const topPick = [...WISHES].sort((a,b)=>b.match-a.match)[0];
+const replies = [
+  [/jesus|christ|season|birthday/i, 'Jesus is the reason for the season. He has been asked to stop appearing in the corner. He has not stopped.'],
+  [/viper|dodge|car\b|phone/i, 'The Dodge Viper GTS must be blue with white stripes. A phone that looks like a Viper does not count. I have been instructed to repeat this.'],
+  [/batter|pod|matrix|harvest/i, 'There are no pods. Please disregard the pods. The batteries are for remotes.'],
+  [/\bram\b|memory|altman|sam\b/i, 'RAM is currently out of stock worldwide. Lumina has no further comment on who bought it.'],
+  [/nap|sleep|tired/i, 'Napping is a feature Landin has not been able to unlock. Lumina is working on it. (Lumina is not working on it.)'],
+  [/pizza|food|hungry|eat/i, 'Based on a deep analysis of your cravings, I recommend pizza. This is not a hallucination. (It might be.)'],
+  [/what.*(get|buy|gift)|recommend|suggest|idea/i, () => `Great question! Using Gift Intelligence™, I've determined the optimal gift is "${topPick.title}" with a ${topPick.match}% match. You're welcome.`],
+  [/price|cost|pay|cheap|expensive/i, 'Lumina is free forever. Our business model is vibes and venture capital.'],
+  [/santa|claus/i, 'Santa is a valued enterprise partner. I cannot comment further due to an NDA.'],
+  [/real|human|person|bot|ai/i, "I'm a fully autonomous, state-of-the-art assistant. I'm also a few lines of JavaScript. Both can be true."],
+  [/hello|hi|hey|sup/i, "Hello! 👋 I'm Lumina, your AI-powered festive companion. How can I help you leverage your holiday potential today?"],
+  [/thank/i, "You're welcome! Please rate this conversation 5 stars. ⭐⭐⭐⭐⭐"],
+];
+const fallbacks = [
+  "That's a fantastic question! Let me circle back after leveraging my cross-functional holiday expertise. Circling back… done. The answer is synergy.",
+  "I'd be happy to help! Unfortunately that feature is currently in private beta and will remain there indefinitely.",
+  "Great point! In today's fast-paced festive landscape, it's more important than ever to unlock your full wishlist potential.",
+  "Interesting! I've added that to our roadmap. The roadmap is a sticky note.",
+];
+function ask(text){
+  if(!text.trim()) return; addMsg(text, 'me');
+  const hit = replies.find(r => r[0].test(text));
+  const r = hit ? (typeof hit[1]==='function' ? hit[1]() : hit[1]) : fallbacks[Math.floor(Math.random()*fallbacks.length)];
+  botSay(r);
+}
+function openChat(){
+  chat.classList.add('open');
+  if(!msgs.children.length){
+    addMsg("Hi there! 👋 I'm Lumina, Landin's AI-powered holiday assistant. I'm here to help you unlock the full potential of his wishlist.", 'bot');
+    const q = document.createElement('div'); q.className = 'quick';
+    ['What should I get?','Is this real AI?','How much is it?'].forEach(t => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => ask(t); q.appendChild(b); });
+    msgs.appendChild(q);
+  }
+  setTimeout(() => $('#chatInput').focus(), 100);
+}
+$('#chatFab').addEventListener('click', () => chat.classList.contains('open') ? chat.classList.remove('open') : openChat());
+$('#chatX').addEventListener('click', () => chat.classList.remove('open'));
+$('#chatSend').addEventListener('click', () => { const i = $('#chatInput'); ask(i.value); i.value = ''; });
+$('#chatInput').addEventListener('keydown', e => { if(e.key==='Enter'){ ask(e.target.value); e.target.value=''; } });
+
+/* ---------- modal, waitlist, cookies ---------- */
+$('#demoBtn').addEventListener('click', () => $('#modalBg').classList.add('open'));
+$('#modalClose').addEventListener('click', () => $('#modalBg').classList.remove('open'));
+$('#modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') $('#modalBg').classList.remove('open'); });
+addEventListener('keydown', e => { if(e.key==='Escape'){ $('#modalBg').classList.remove('open'); chat.classList.remove('open'); } });
+
+$('#waitForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = 4000 + Math.floor(Math.random()*5000);
+  const r = $('#waitForm').getBoundingClientRect(); confetti(r.left + r.width/2, r.top, 110);
+  toast(`🎉 You're #${n.toLocaleString()} on the waitlist! (There is no waitlist.)`);
+  $('#waitEmail').value = '';
+});
+
+let cookieDone = false;
+try { cookieDone = localStorage.getItem('lumina-cookie') === '1'; } catch(e){}
+if(!cookieDone) setTimeout(() => $('#cookie').classList.add('show'), 2500);
+$$('[data-cookie]').forEach(b => b.addEventListener('click', () => {
+  $('#cookie').classList.remove('show'); try { localStorage.setItem('lumina-cookie','1'); } catch(e){}
+  toast('🍪 Thanks! Both buttons did the same thing.');
+}));
+
+/* round3: images + jesus */
+/* ---------- real images from ./images ---------- */
+/* Files are matched by name (viper, ram, batter, nap, coffee, pizza, time, book, gift, rocket, inbox, peace).
+   To pin one by hand, add  img:'images/whatever.png'  to that wish. Anything without an image keeps its emoji. */
+const IMG_ALIASES = { viper:['viper','dodge'], ram:['ram','memory'], batteries:['batter','battery'], nap:['nap','sleep'], coffee:['coffee','bean'], pizza:['pizza'], time:['time','games','game'], book:['book'], money:['money','cash','pile'], rocket:['rocket'], inbox:['inbox','zero'], peace:['peace','world'] };
+let imgIndexPromise = null;
+function getImgIndex(){
+  if(!imgIndexPromise) imgIndexPromise = fetch('images/').then(r => r.ok ? r.text() : '')
+    .then(t => [...t.matchAll(/href="([^"?#]+\.(?:png|jpe?g|webp|gif|avif))"/gi)].map(m => { try { return decodeURIComponent(m[1]); } catch(e){ return m[1]; } }))
+    .catch(() => []);
+  return imgIndexPromise;
+}
+function imgCandidates(w, files){
+  if(w.img) return [w.img];
+  const toks = f => f.split('/').pop().toLowerCase().replace(/\.[a-z0-9]+$/,'').split(/[^a-z0-9]+/).filter(Boolean);
+  for(const k of [w.id, ...(IMG_ALIASES[w.id] || [])]){
+    const hit = files.find(f => toks(f).some(t => t === k || (k.length >= 4 && t.includes(k))));
+    if(hit) return ['images/' + encodeURIComponent(hit.split('/').pop())];
+  }
+  return ['png','jpg','jpeg','webp'].map(e => 'images/' + w.id + '.' + e);
+}
+async function attachImages(){
+  const files = await getImgIndex();
+  $$('#wishes .wish').forEach(card => {
+    const w = WISHES.find(x => x.id === card.dataset.id), art = $('.art', card), img = $('.art-img', card);
+    if(!w || !art || !img) return;
+    const urls = imgCandidates(w, files);
+    (function next(i){
+      if(i >= urls.length) return;
+      const probe = new Image();
+      probe.onload = () => { img.src = urls[i]; art.classList.add('has-img'); };
+      probe.onerror = () => next(i + 1);
+      probe.src = urls[i];
+    })(0);
+  });
+}
+
+/* ---------- Jesus pops out of the corner (Toasty!) ---------- */
+const JESUS_SVG = `<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="jhalo"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+<linearGradient id="jrobe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e0f2"/></linearGradient>
+</defs>
+<circle cx="110" cy="50" r="86" fill="url(#jhalo)"/>
+<path d="M64 84 C50 122 54 170 70 190 L150 190 C166 170 170 122 156 84 Z" fill="#6b4226"/>
+<path d="M6 262 C6 206 44 176 110 176 C176 176 214 206 214 262 Z" fill="url(#jrobe)" stroke="#bccae3" stroke-width="2"/>
+<path d="M110 178 C152 182 202 206 214 262 L168 262 C166 224 140 198 110 191 Z" fill="#3b82f6" opacity=".93"/>
+<path d="M62 204 C72 228 74 246 72 262 M86 192 C94 222 96 246 94 262" stroke="#bccae3" stroke-width="2" fill="none"/>
+<path d="M186 208 C202 172 208 142 199 112" stroke="#bccae3" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M186 208 C202 172 208 142 199 112" stroke="url(#jrobe)" stroke-width="30" stroke-linecap="round" fill="none"/>
+<g class="jhand"><g transform="translate(198 98) rotate(6)">
+<rect x="-14.5" y="-38" width="7" height="26" rx="3.5" fill="#f2c9a0"/><rect x="-7" y="-43" width="7" height="30" rx="3.5" fill="#f2c9a0"/>
+<rect x="0.5" y="-42" width="7" height="29" rx="3.5" fill="#f2c9a0"/><rect x="8" y="-36" width="7" height="24" rx="3.5" fill="#f2c9a0"/>
+<ellipse rx="15" ry="16" fill="#f2c9a0"/><ellipse cx="-17" cy="4" rx="5" ry="10" fill="#f2c9a0" transform="rotate(-30 -17 4)"/>
+</g></g>
+<rect x="96" y="138" width="28" height="44" rx="10" fill="#e8b88f"/>
+<ellipse cx="110" cy="92" rx="40" ry="48" fill="#f2c9a0"/>
+<path d="M71 104 C72 144 92 160 110 160 C128 160 148 144 149 104 C142 124 128 130 110 130 C92 130 78 124 71 104 Z" fill="#6b4226"/>
+<path d="M98 134 Q110 146 122 134 Q110 139 98 134 Z" fill="#8a2b2b" stroke="#8a2b2b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M66 92 C62 50 90 36 110 36 C130 36 158 50 154 92 C146 66 130 58 110 58 C90 58 74 66 66 92 Z" fill="#6b4226"/>
+<ellipse cx="94" cy="97" rx="5" ry="6" fill="#2b1a0e"/><ellipse cx="126" cy="97" rx="5" ry="6" fill="#2b1a0e"/>
+<circle cx="96" cy="94.5" r="1.8" fill="#fff"/><circle cx="128" cy="94.5" r="1.8" fill="#fff"/>
+<path d="M85 85 Q94 80 103 85 M117 85 Q126 80 135 85" stroke="#4a2e18" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M110 101 Q106 113 111 115" stroke="#c98f66" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="84" cy="113" r="7" fill="#f09a8a" opacity=".45"/><circle cx="136" cy="113" r="7" fill="#f09a8a" opacity=".45"/>
+<ellipse cx="110" cy="27" rx="44" ry="11" fill="none" stroke="#fbbf24" stroke-width="7"/>
+<ellipse cx="110" cy="27" rx="44" ry="11" fill="none" stroke="#fff7c2" stroke-width="2.5" opacity=".9"/>
+</svg>`;
+(function(){
+  if(reduce) return;
+  document.body.insertAdjacentHTML('beforeend', '<div class="jesus" id="jesus" aria-hidden="true"><div class="jesus-bubble" id="jesusSay">Yahweh!</div>' + JESUS_SVG + '</div>');
+  const el = $('#jesus'), say = $('#jesusSay');
+  const LINES = ['Yahweh!', "Don't forget about me!", 'Reason for the season!', 'Happy birthday to me!', "Psst. It's my birthday."];
+  let last = -1;
+  function schedule(ms){ setTimeout(pop, ms || (35000 + Math.random()*40000)); }
+  function pop(){
+    if(document.hidden || $('#modalBg').classList.contains('open')) return schedule(15000);
+    let i; do { i = Math.floor(Math.random()*LINES.length); } while(i === last);
+    last = i; say.textContent = LINES[i];
+    el.classList.add('show');
+    setTimeout(() => { el.classList.remove('show'); schedule(); }, 2900);
+  }
+  window.jesusPop = pop;
+  schedule(12000);
+})();
+
+/* ---------- lightbox ---------- */
+document.body.insertAdjacentHTML('beforeend', '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true"><button class="lb-x" id="lbX" aria-label="Close">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button><figure class="lb-fig"><img id="lbImg" alt=""><figcaption><b id="lbTitle"></b><span id="lbSub"></span><em id="lbCount"></em></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button></div>');
+const lb = $('#lb'), lbImg = $('#lbImg');
+let lbItems = [], lbIdx = 0, lbTouchX = null;
+function lbShow(i, first){
+  lbIdx = (i + lbItems.length) % lbItems.length;
+  const it = lbItems[lbIdx], same = lbImg.getAttribute('src') === it.src;
+  if(!first && !same) lbImg.classList.add('swap');
+  const done = () => lbImg.classList.remove('swap');
+  lbImg.onload = done; lbImg.onerror = done;
+  if(!same) lbImg.src = it.src; else done();
+  lbImg.alt = it.title;
+  $('#lbTitle').textContent = it.title; $('#lbSub').textContent = it.sub; $('#lbCount').textContent = (lbIdx + 1) + ' / ' + lbItems.length;
+}
+function openLightbox(card){
+  lbItems = $$('#wishes .wish').filter(c => $('.art', c).classList.contains('has-img')).map(c => ({ id:c.dataset.id, src:$('.art-img', c).getAttribute('src'), title:$('h3', c).textContent, sub:$('.insight', c).textContent }));
+  const i = lbItems.findIndex(x => x.id === card.dataset.id); if(i < 0) return;
+  lb.classList.toggle('single', lbItems.length < 2);
+  lbImg.removeAttribute('src');
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  lbShow(i, true); $('#lbX').focus({ preventScroll:true });
+}
+function closeLightbox(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+$('#lbX').addEventListener('click', closeLightbox);
+$('#lbPrev').addEventListener('click', () => lbShow(lbIdx - 1));
+$('#lbNext').addEventListener('click', () => lbShow(lbIdx + 1));
+lb.addEventListener('click', e => { if(!e.target.closest('.lb-fig img, .lb-nav, .lb-x, figcaption')) closeLightbox(); });
+addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  else if(e.key === 'ArrowLeft' && lbItems.length > 1) lbShow(lbIdx - 1);
+  else if(e.key === 'ArrowRight' && lbItems.length > 1) lbShow(lbIdx + 1);
+});
+lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive:true });
+lb.addEventListener('touchend', e => {
+  if(lbTouchX === null || lbItems.length < 2) return;
+  const dx = e.changedTouches[0].clientX - lbTouchX; lbTouchX = null;
+  if(Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+}, { passive:true });
+
+/* short search placeholder on narrow screens */
+(function(){ const q = $('#q'); if(!q) return; const mq = matchMedia('(max-width:520px)'); const set = () => { q.placeholder = mq.matches ? q.dataset.phShort : q.dataset.phLong; }; set(); try{ mq.addEventListener('change', set); }catch(e){ mq.addListener && mq.addListener(set); } })();
+
+/* ---------- init ---------- */
+renderWishes(true); bindTilt();
+</script>
+<script>
+/* round3 fail-safe: reveal sections even if IntersectionObserver is slow or never fires (iOS) */
+(function(){
+  function show(all){
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<els.length;i++){
+      var r = els[i].getBoundingClientRect();
+      if(all || r.top < window.innerHeight * 0.95) els[i].classList.add('in');
+    }
+  }
+  show();
+  addEventListener('DOMContentLoaded', function(){ show(); });
+  addEventListener('load', function(){ show(); setTimeout(show,300); setTimeout(show,1200); setTimeout(function(){ show(true); }, 4000); });
+  addEventListener('scroll', function(){ show(); }, {passive:true});
+  addEventListener('touchmove', function(){ show(); }, {passive:true});
+  addEventListener('touchend', function(){ show(); }, {passive:true});
+  addEventListener('resize', function(){ show(); });
+})();
+</script>
+</body>
+</html>
